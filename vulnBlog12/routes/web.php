@@ -40,6 +40,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/users/name/change',[UserController::class,'changeName'])->name('change.name');
     Route::get('/users/email/change',[UserController::class,'changeEmail'])->name('change.email');
     Route::post('/users/img/change',[UserController::class,'changeImg'])->name('change.img');
+    Route::post('/users/files/upload',[UserController::class,'upload'])->name('upload');
 
     Route::get('/download-privacy', [UserController::class,'download'])->name('download');
     

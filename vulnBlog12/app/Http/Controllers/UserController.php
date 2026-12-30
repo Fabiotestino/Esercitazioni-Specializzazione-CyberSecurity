@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\File;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Facades\Image as Image;
 
 
 class UserController extends Controller
@@ -68,10 +68,10 @@ class UserController extends Controller
         // calculate hash
 
         // UNSECURE with md5
-        $newImageHash = md5_file($newImage);
+        //$newImageHash = md5_file($newImage);
 
         // SECURE with sha56
-        // $newImageHash = hash_file('sha256', $newImage);
+        $newImageHash = hash_file('sha256', $newImage);
     
         // compare hash
         if($newImageHash == $user->avatar){
